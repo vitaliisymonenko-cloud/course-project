@@ -25,7 +25,6 @@ std::string SystemMonitor::WideToUtf8(const std::wstring& wstr) {
 SystemMetrics SystemMonitor::GetMetrics() {
     SystemMetrics m;
 
-    // 1. Загрузка CPU через GetSystemTimes
     FILETIME idleTime, kernelTime, userTime;
     if (GetSystemTimes(&idleTime, &kernelTime, &userTime)) {
         ULONGLONG idle = FileTimeToUInt64(idleTime);
@@ -49,7 +48,6 @@ SystemMetrics SystemMonitor::GetMetrics() {
         firstCpuCall = false;
     }
 
-    // 2. Состояние RAM через GlobalMemoryStatusEx
     MEMORYSTATUSEX memInfo = {};
     memInfo.dwLength = sizeof(memInfo);
     if (GlobalMemoryStatusEx(&memInfo)) {
@@ -95,7 +93,6 @@ std::vector<ProcessInfo> SystemMonitor::GetProcesses() {
 
     CloseHandle(snapshot);
 
-    // Сортировка по убыванию памяти (самые тяжёлые процессы сверху)
     std::sort(list.begin(), list.end(), [](const ProcessInfo& a, const ProcessInfo& b) {
         return a.memoryMB > b.memoryMB;
         });

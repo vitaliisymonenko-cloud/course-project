@@ -159,7 +159,6 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
         }
         if (done) break;
 
-        // Обновление метрик раз в 1 секунду
         ULONGLONG now = GetTickCount64();
         if (now - lastUpdate >= 1000) {
             metrics = monitor.GetMetrics();
