@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="MonitorR.vcxproj" Id="4f1a3c6f-a4e4-420e-8226-de9e37a1eecd" />
+</Solution>
